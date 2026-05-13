@@ -1,0 +1,136 @@
+/* Dashboard - Estilo Matrix */
+:root {
+  --matrix-green: #0f0;
+  --matrix-dark: #000000;
+  --matrix-panel: rgba(0, 10, 0, 0.85);
+  --matrix-border: #0f0;
+  --matrix-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+  --matrix-text: #0f0;
+  --matrix-text-dim: #8f8;
+  --matrix-font: 'Courier New', 'Fira Code', monospace;
+}
+
+body {
+  background: var(--matrix-dark);
+  color: var(--matrix-text);
+  font-family: var(--matrix-font);
+}
+
+/* Sidebar - estilo Matrix */
+.sidebar {
+  background: rgba(0, 5, 0, 0.95);
+  border-right: 1px solid var(--matrix-border);
+  box-shadow: 2px 0 15px rgba(0, 255, 0, 0.1);
+}
+
+.sidebar-header h2 {
+  color: var(--matrix-green);
+  text-shadow: 0 0 8px #0f0;
+}
+
+.nav-item {
+  color: var(--matrix-text-dim);
+  transition: 0.2s;
+}
+
+.nav-item:hover {
+  background: rgba(0, 255, 0, 0.1);
+  color: var(--matrix-green);
+  text-shadow: 0 0 5px #0f0;
+}
+
+.nav-item.active {
+  background: rgba(0, 255, 0, 0.15);
+  color: var(--matrix-green);
+  border-left: 4px solid var(--matrix-green);
+  text-shadow: 0 0 5px #0f0;
+}
+
+/* Main layout */
+.main-layout {
+  margin-left: var(--sidebar-width);
+  background: var(--matrix-dark);
+}
+
+.top-header {
+  background: rgba(0, 8, 0, 0.9);
+  border-bottom: 1px solid var(--matrix-border);
+  box-shadow: 0 2px 10px rgba(0, 255, 0, 0.1);
+}
+
+.top-header h1 {
+  color: var(--matrix-green);
+  text-shadow: 0 0 5px #0f0;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.user-profile span {
+  color: var(--matrix-green);
+  font-weight: bold;
+}
+
+/* Tarjetas de estadísticas */
+.card {
+  background: var(--matrix-panel);
+  border: 1px solid var(--matrix-border);
+  border-radius: 16px;
+  box-shadow: var(--matrix-shadow);
+  backdrop-filter: blur(4px);
+  transition: 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.stat-card h3 {
+  color: var(--matrix-text-dim);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.stat-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--matrix-green);
+  text-shadow: 0 0 8px #0f0;
+  font-family: var(--matrix-font);
+}
+
+/* Gráficos */
+.charts-section .card {
+  background: rgba(0, 8, 0, 0.75);
+}
+
+canvas {
+  filter: drop-shadow(0 0 5px #0f0);
+}
+
+/* Botón de logout */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--matrix-green);
+  color: var(--matrix-green);
+  transition: 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--matrix-green);
+  color: var(--matrix-dark);
+  box-shadow: 0 0 12px #0f0;
+}
+
+/* Scrollbar personalizada (opcional) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--matrix-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--matrix-green);
+  border-radius: 4px;
+}

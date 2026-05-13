@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdminBot</title>
+    <link rel="stylesheet" href="../../shared/css/main.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  </head>
+  <body>
+    <!-- Canvas para la lluvia Matrix -->
+    <canvas id="matrix-canvas"></canvas>
+    
+    <main class="auth-page">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-header">
+          <span class="eyebrow">>> ACCESO SEGURO</span>
+          <h1 id="auth-title">AdminBot <span class="matrix-glitch">Kikecer</span></h1>
+          <p class="auth-copy">Sistema de gestión con autenticación biométrica digital</p>
+        </div>
+
+        <form class="login-form" autocomplete="off">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="operador@matrix.com" required />
+
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required />
+
+          <div class="form-footer">
+            <a href="#" class="forgot-link">>> Olvidaste tu clave?</a>
+            <button type="submit" class="button-primary">INICIAR SESIÓN</button>
+          </div>
+          <p id="errorMessage" class="error-message"></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- Script para la lluvia Matrix -->
+    <script>
+      (function() {
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let columns, drops;
+        const fontSize = 18;
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*()_+-=[]{}|;:<>?/\\";
+        
+        function initMatrix() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = width;
+          canvas.height = height;
+          columns = Math.floor(width / fontSize);
+          drops = [];
+          for (let i = 0; i < columns; i++) {
+            drops[i] = Math.floor(Math.random() * -height / fontSize);
+          }
+        }
+        
+        function drawMatrix() {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+          ctx.fillRect(0, 0, width, height);
+          ctx.fillStyle = '#0f0';
+          ctx.font = fontSize + 'px "Courier New", monospace';
+          
+          for (let i = 0; i < drops.length; i++) {
+            const char = chars[Math.floor(Math.random() * chars.length)];
+            const x = i * fontSize;
+            const y = drops[i] * fontSize;
+            
+            // Brillo ocasional en la cabeza de la gota
+            if (y < height && Math.random() > 0.98) {
+              ctx.fillStyle = '#bfffbf';
+              ctx.shadowBlur = 12;
+              ctx.shadowColor = '#0f0';
+            } else {
+              ctx.fillStyle = '#0f0';
+              ctx.shadowBlur = 4;
+            }
+            ctx.fillText(char, x, y);
+            ctx.shadowBlur = 0;
+            
+            if (y > height && Math.random() > 0.975) {
+              drops[i] = 0;
+            }
+            drops[i]++;
+          }
+        }
+        
+        window.addEventListener('resize', initMatrix);
+        initMatrix();
+        setInterval(drawMatrix, 45);
+      })();
+    </script>
+    
+    <script type="module" src="./auth.js"></script>
+  </body>
+</html>

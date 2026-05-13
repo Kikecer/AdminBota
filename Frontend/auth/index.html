@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATRIX ACCESS | Sistema de Gestión</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕶️%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Canvas para lluvia Matrix -->
+    <canvas id="matrixCanvas"></canvas>
+    
+    <!-- Línea de scan (efecto CRT) -->
+    <div class="scanline"></div>
+
+    <!-- Contenedor del login -->
+    <div class="login-container">
+        <div class="login-card">
+            <div class="matrix-header">
+                <div class="matrix-title">ACCESS</div>
+                <div class="matrix-subtitle">[ SISTEMA MATRIX ]</div>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">>> EMAIL_</label>
+                    <input type="email" id="email" name="email" placeholder="neo@matrix.com" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">>> PASSWORD_</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="login-btn">ENTER</button>
+                <div id="errorContainer" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cargar scripts como módulos -->
+    <script type="module" src="./auth.js"></script>
+</body>
+</html>

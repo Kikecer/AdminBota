@@ -1,0 +1,228 @@
+:root {
+  --bg-dark: #000000;
+  --sidebar-bg: rgba(0, 5, 0, 0.95);
+  --panel-bg: rgba(0, 10, 0, 0.85);
+  --border-color: #0f0;
+  --text-primary: #0f0;
+  --text-secondary: #8f8;
+  --accent-color: #0f0;
+  --accent-hover: #2a2;
+  --danger-color: #ff4d4d;
+  --success-color: #4dff88;
+  --warning-color: #ffcc4d;
+  --sidebar-width: 260px;
+  --header-height: 70px;
+  --shadow-lg: 0 0 20px rgba(0, 255, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Courier New', 'Fira Code', 'JetBrains Mono', monospace;
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--accent-color);
+    border-radius: 8px;
+    box-shadow: 0 0 8px #0f0;
+}
+
+.sidebar-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-shadow: 0 0 6px #0f0;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 20px 0;
+    overflow-y: auto;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    gap: 12px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.nav-item:hover {
+    background: rgba(0, 255, 0, 0.1);
+    color: var(--text-primary);
+    text-shadow: 0 0 4px #0f0;
+}
+
+.nav-item.active {
+    background: rgba(0, 255, 0, 0.15);
+    color: var(--accent-color);
+    border-left: 4px solid var(--accent-color);
+    text-shadow: 0 0 5px #0f0;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Main Content Styles */
+.main-layout {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-dark);
+}
+
+.top-header {
+    height: var(--header-height);
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    backdrop-filter: blur(8px);
+}
+
+.top-header h1 {
+    color: var(--text-primary);
+    text-shadow: 0 0 5px #0f0;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+.user-profile span {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+.content-body {
+    padding: 40px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Common UI Elements */
+.card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0 22px rgba(0, 255, 0, 0.25);
+    transform: translateY(-2px);
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: var(--bg-dark);
+    border: 1px solid #0f0;
+    box-shadow: 0 0 8px #0f0;
+}
+
+.btn-primary:hover {
+    background: #2a2;
+    color: #000;
+    box-shadow: 0 0 15px #0f0;
+    transform: scale(1.02);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn-outline:hover {
+    background: var(--accent-color);
+    color: var(--bg-dark);
+    box-shadow: 0 0 12px #0f0;
+}
+
+/* Scrollbar estilo Matrix */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #000;
+}
+::-webkit-scrollbar-thumb {
+    background: #0f0;
+    border-radius: 4px;
+    box-shadow: inset 0 0 5px #0f0;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #8f8;
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .main-layout {
+        margin-left: 0;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+}
